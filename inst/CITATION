@@ -1,0 +1,13 @@
+bibentry(
+  "Article",
+  header = "If you use the CNN, the default model, please cite the paper that evaluated it:",
+  title = "AI-Driven Analysis of Cardiopulmonary Exercise Tests to Identify Gas Exchange and Ventilatory Thresholds",
+  author = c(person("Daniel A.", "Keir"), person("Andrea", "Zignoli"), person("Danilo", "Iannetta"),
+             person("Felipe", "Mattioni Maturana"), person("Juan M.", "Murias")),
+  journal = "Sports Medicine",
+  year = "2026",
+  volume = "56",
+  number = "7",
+  pages = "1833--1843",
+  doi = "10.1007/s40279-026-02403-w"
+)
