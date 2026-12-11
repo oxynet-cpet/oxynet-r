@@ -15,15 +15,16 @@
 #' than 80 seconds.
 #'
 #' @section Research models:
-#' These are the models of the papers, frozen as they are. They are not the models of the hosted
+#' These are open research models, frozen as they are. They are not the models of the hosted
 #' Oxynet service at <https://app.oxynet.net>, whose thresholds differ, often by tens of seconds.
 #'
 #' @param test A data frame with the columns `time` (seconds), `VO2`, `VCO2`, `VE`, `PetO2`,
 #'   `PetCO2` and, optionally, `HR`, at any sampling, such as spiro and whippr return. Or the
 #'   path to a cart file, which is read with [read_cpet()]. The incremental exercise only,
 #'   without rest and recovery.
-#' @param model `"CNN"`, the convolutional network evaluated in Keir et al. (2026), or `"LSTM"`,
-#'   a recurrent network no paper has evaluated.
+#' @param model `"CNN"`, the open version of the convolutional network in Keir et al. (2026), which
+#'   may differ from the one evaluated there, or `"LSTM"`, a recurrent network no paper has
+#'   evaluated.
 #' @return An object of class `oxynet`, with `print` and `plot` methods. It is a list of
 #'   \describe{
 #'     \item{thresholds}{a data frame with a row for VT1 and one for VT2: the `time` in seconds,

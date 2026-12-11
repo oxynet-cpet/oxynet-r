@@ -6,10 +6,11 @@ Authors@R:
            role = c("aut", "cre", "cph"))
 Description: Places the two ventilatory thresholds (VT1 and VT2) in an
     incremental cardiopulmonary exercise test with the two frozen research
-    models of the 'pyoxynet' Python package: the convolutional neural network
-    evaluated in Keir et al. (2026) <doi:10.1007/s40279-026-02403-w> and a
-    recurrent one. The models run in base R. Metabolic cart files are read
-    through the 'spiro' or 'whippr' package.
+    models of the 'pyoxynet' Python package: an open version of the
+    convolutional neural network in Keir et al. (2026)
+    <doi:10.1007/s40279-026-02403-w>, and a recurrent network. The models run
+    in base R. Metabolic cart files are read through the 'spiro' or 'whippr'
+    package.
 License: MIT + file LICENSE
 URL: https://github.com/oxynet-cpet/oxynet-r, https://www.oxynet.net
 BugReports: https://github.com/oxynet-cpet/oxynet-r/issues
