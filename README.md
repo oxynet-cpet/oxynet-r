@@ -10,6 +10,8 @@ thresholds. They run in base R, on your machine, with nothing else to install.
 
 ## Install
 
+From GitHub:
+
 ```r
 install.packages("remotes")
 remotes::install_github("oxynet-cpet/oxynet-r")

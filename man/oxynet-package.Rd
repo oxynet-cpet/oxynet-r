@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Places the two ventilatory thresholds (VT1 and VT2) in an incremental cardiopulmonary exercise test with the two frozen research models of the 'pyoxynet' Python package: an open version of the convolutional neural network in Keir et al. (2026) \doi{10.1007/s40279-026-02403-w}, and a recurrent network. The models run in base R. Metabolic cart files are read through the 'spiro' or 'whippr' package.
+Places the two ventilatory thresholds (VT1 and VT2) in an incremental cardiopulmonary exercise test with the two frozen research models of the 'pyoxynet' package for 'Python': an open version of the convolutional neural network in Keir et al. (2026) \doi{10.1007/s40279-026-02403-w}, and a recurrent network. The models run in base R. Metabolic cart files are read through the 'spiro' or 'whippr' package.
 }
 \seealso{
 Useful links:

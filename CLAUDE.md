@@ -48,6 +48,8 @@ uv run --no-project --python 3.13 --with pyoxynet==1.1.0 python data-raw/parity.
 Only with the maintainer's go: Andrea Zignoli, whom CRAN writes to.
 
 1. `python3 harness/align.py oxynet-r` in the workspace, and the two checks above.
-2. `Version` in `DESCRIPTION`, `NEWS.md`, and the README read against what ships.
-3. Once it is public: the website's `OXYNET_R` (`src/content/developers/meta.ts`) and its R page
-   follow every release. `align.py` reports it until they do.
+2. `Version` in `DESCRIPTION`, `NEWS.md`, `cran-comments.md`, and the README read against what ships.
+3. CRAN: the maintainer uploads the file `R CMD build .` makes at
+   <https://cran.r-project.org/submit.html> and confirms from the email CRAN sends.
+4. The website's `OXYNET_R` (`src/content/developers/meta.ts`) and its R page follow every
+   release. `align.py` reports it until they do.
