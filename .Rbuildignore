@@ -3,6 +3,7 @@
 ^\.gitignore$
 ^\.Rbuildignore$
 ^CLAUDE\.md$
+^cran-comments\.md$
 ^data-raw$
 ^pyoxynet\.lock$
 ^\.DS_Store$
