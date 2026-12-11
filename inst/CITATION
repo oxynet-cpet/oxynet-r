@@ -1,6 +1,6 @@
 bibentry(
   "Article",
-  header = "If you use the CNN, the default model, please cite the paper that evaluated it:",
+  header = "If you use the CNN, the default model, please cite:",
   title = "AI-Driven Analysis of Cardiopulmonary Exercise Tests to Identify Gas Exchange and Ventilatory Thresholds",
   author = c(person("Daniel A.", "Keir"), person("Andrea", "Zignoli"), person("Danilo", "Iannetta"),
              person("Felipe", "Mattioni Maturana"), person("Juan M.", "Murias")),

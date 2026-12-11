@@ -74,11 +74,11 @@ When no consistent thresholds can be placed, `find_thresholds()` stops and says 
 
 | `model =` | What it is | Paper |
 |---|---|---|
-| `"CNN"`, the default | A convolutional network, fine-tuned on ramp tests from the Murias lab | Evaluated in Keir et al. (2026) |
+| `"CNN"`, the default | A convolutional network, fine-tuned on ramp tests | The open version of the CNN in Keir et al. (2026), which may differ from the one evaluated there |
 | `"LSTM"` | A recurrent network: one LSTM and one GRU layer | Follows the recurrent approach of Zignoli et al. (2019); not evaluated on its own |
 
-They are frozen: they are not retrained. The evaluation covered incremental tests in healthy
-individuals. The outputs are what the network gives, not calibrated probabilities.
+They are frozen: they are not retrained. The evaluation in Keir et al. covered incremental tests in
+healthy individuals. The outputs are what the network gives, not calibrated probabilities.
 
 ## The hosted Oxynet
 
@@ -91,7 +91,7 @@ as they are, checks the signals, and is also an
 
 ## Citing
 
-If you use the CNN, cite the paper that evaluated it. `citation("oxynet")` gives it in R.
+If you use the CNN, cite this paper. `citation("oxynet")` gives it in R.
 
 > Keir DA, Zignoli A, Iannetta D, Mattioni Maturana F, Murias JM. AI-Driven Analysis of
 > Cardiopulmonary Exercise Tests to Identify Gas Exchange and Ventilatory Thresholds. *Sports

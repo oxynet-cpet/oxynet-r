@@ -12,8 +12,9 @@ find_thresholds(test, model = c("CNN", "LSTM"))
 path to a cart file, which is read with \code{\link[=read_cpet]{read_cpet()}}. The incremental exercise only,
 without rest and recovery.}
 
-\item{model}{\code{"CNN"}, the convolutional network evaluated in Keir et al. (2026), or \code{"LSTM"},
-a recurrent network no paper has evaluated.}
+\item{model}{\code{"CNN"}, the open version of the convolutional network in Keir et al. (2026), which
+may differ from the one evaluated there, or \code{"LSTM"}, a recurrent network no paper has
+evaluated.}
 }
 \value{
 An object of class \code{oxynet}, with \code{print} and \code{plot} methods. It is a list of
@@ -43,7 +44,7 @@ than 80 seconds.
 }
 \section{Research models}{
 
-These are the models of the papers, frozen as they are. They are not the models of the hosted
+These are open research models, frozen as they are. They are not the models of the hosted
 Oxynet service at \url{https://app.oxynet.net}, whose thresholds differ, often by tens of seconds.
 }
 
