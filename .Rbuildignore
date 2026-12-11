@@ -9,3 +9,4 @@
 ^\.DS_Store$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
+^LICENSE\.md$

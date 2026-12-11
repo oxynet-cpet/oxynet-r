@@ -1,74 +1,107 @@
-<img src="man/figures/logo.svg" align="right" width="110" alt="The Oxynet duck">
+<div align="center">
+  <img src="man/figures/logo.svg" alt="The Oxynet duck" width="112">
+  <h1>oxynet for R</h1>
+  <p>Find the ventilatory thresholds, VT1 and VT2, in a cardiopulmonary exercise test (CPET).</p>
+  <p>
+    <a href="https://github.com/oxynet-cpet/oxynet-r/actions/workflows/check.yml"><img src="https://github.com/oxynet-cpet/oxynet-r/actions/workflows/check.yml/badge.svg" alt="R CMD check"></a>
+    <a href="https://github.com/oxynet-cpet/oxynet-r/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-00dc82" alt="MIT License"></a>
+    <a href="https://doi.org/10.1007/s40279-026-02403-w"><img src="https://img.shields.io/badge/paper-Keir%20et%20al.%202026-155799" alt="Paper: Keir et al. 2026"></a>
+  </p>
+  <p>
+    <a href="https://www.oxynet.net"><strong>oxynet.net</strong></a>
+    ·
+    <a href="https://www.oxynet.net/developers/r">R guide</a>
+    ·
+    <a href="https://github.com/oxynet-cpet/pyoxynet">Python package</a>
+    ·
+    <a href="https://github.com/oxynet-cpet/oxynet-r/issues">Report a problem</a>
+  </p>
+</div>
 
-# oxynet
+Give oxynet a test and it places the two thresholds, with the open research models behind the Oxynet
+papers. It runs on your own computer and needs nothing but R. The Python package
+[pyoxynet](https://github.com/oxynet-cpet/pyoxynet) has the same models and gives the same thresholds.
 
-The two ventilatory thresholds, VT1 and VT2, from a cardiopulmonary exercise test (CPET), in R.
-
-oxynet runs the open research models behind the Oxynet papers. They are the models of the Python
-package [pyoxynet](https://github.com/oxynet-cpet/pyoxynet), and both packages give the same
-thresholds. They run in base R, on your machine, with nothing else to install.
-
-## Install
-
-From GitHub:
+## Quick start
 
 ```r
 install.packages("remotes")
 remotes::install_github("oxynet-cpet/oxynet-r")
 ```
 
-To read metabolic cart files too, add [spiro](https://cran.r-project.org/package=spiro),
-[whippr](https://cran.r-project.org/package=whippr) or both:
+```r
+library(oxynet)
+
+# An example test comes with the package
+found <- find_thresholds(ramp_test)
+found
+#>  threshold time  VO2     VE    HR
+#>        VT1  372 2979  81.39 154.3
+#>        VT2  550 3656 113.90 177.2
+
+plot(found)
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="man/figures/README-plot-dark.png">
+    <img src="man/figures/README-plot.png" width="700" alt="The model's outputs for the moderate, heavy and severe domains over the example test, with VT1 at 372 s and VT2 at 550 s">
+  </picture>
+</p>
+
+The model follows three intensity domains through the test. VT1 is where heavy first overtakes
+moderate, and VT2 is where severe last overtakes heavy.
+
+## Your own test
+
+### From a metabolic cart
 
 ```r
 install.packages(c("spiro", "whippr"))
 ```
 
-## Quick start
-
 ```r
-library(oxynet)
+test <- read_cpet("my_test.xlsx")
 
-found <- find_thresholds(ramp_test)   # the example test that comes with the package
-found
-#> Ventilatory thresholds, Oxynet research model CNN
-#>
-#>  threshold time  VO2     VE    HR
-#>        VT1  372 2979  81.39 154.3
-#>        VT2  550 3656 113.90 177.2
-#>
-#> time is in seconds, the rest in the units of the test.
-
-plot(found)
-```
-
-<img src="man/figures/README-plot.png" width="640" alt="The model's outputs for the moderate, heavy and severe domains over the example test, with VT1 at 372 s and VT2 at 550 s">
-
-`found$thresholds` is a data frame with the two thresholds, and `found$domains` holds the model's
-outputs second by second.
-
-## Your own test
-
-From a cart file:
-
-```r
-test <- read_cpet("my_test.xlsx")                    # with spiro, or whippr where spiro cannot
-ramp <- subset(test, time >= 180 & time <= 900)      # the incremental exercise alone
+# The incremental exercise alone
+ramp <- subset(test, time >= 180 & time <= 900)
 find_thresholds(ramp)
 ```
 
-**Keep the incremental exercise only.** Rest at the start and recovery at the end move the thresholds.
+> **Keep the incremental exercise only.** Rest at the start and recovery at the end move the
+> thresholds.
 
-If you work with spiro or whippr already, their tables go straight in:
+`read_cpet()` leaves the reading to two other R packages, and uses whichever of them can read the file:
 
-```r
-find_thresholds(spiro::spiro("my_test.xlsx"))
-find_thresholds(whippr::read_data("my_test.xlsx"))
-```
+| Package | Reads |
+|---|---|
+| [spiro](https://cran.r-project.org/package=spiro) | COSMED, CORTEX, Vyntus and ZAN exports |
+| [whippr](https://cran.r-project.org/package=whippr) | Tables from other carts, by their layout |
 
-So does any data frame with the columns `time` (in seconds), `VO2`, `VCO2`, `VE`, `PetO2`, `PetCO2`
-and, if you have it, `HR`. Any sampling works, breath by breath included, and so do any units: the
-values at the thresholds come back in yours.
+Working with one of them already? Its tables go straight in:
+`find_thresholds(whippr::read_data("my_test.xlsx"))`.
+
+### From a table
+
+Any data frame with these columns will do, at any sampling, breath by breath included:
+
+| Column | Signal |
+|---|---|
+| `time` | seconds from the start of the test |
+| `VO2`, `VCO2` | oxygen uptake and carbon dioxide output |
+| `VE` | minute ventilation |
+| `PetO2`, `PetCO2` | end-tidal oxygen and carbon dioxide |
+| `HR` | heart rate, optional: it is only reported at the thresholds |
+
+Use any units. The values at the thresholds come back in yours.
+
+### What comes back
+
+| Ask for | You get |
+|---|---|
+| `found$thresholds` | a data frame with VT1 and VT2: the time, and VO2, VE and HR there |
+| `found$domains` | the model's outputs, second by second |
+| `plot(found)` | the figure above |
 
 When no consistent thresholds can be placed, `find_thresholds()` stops and says why.
 
@@ -79,16 +112,14 @@ When no consistent thresholds can be placed, `find_thresholds()` stops and says 
 | `"CNN"`, the default | A convolutional network, fine-tuned on ramp tests | The open version of the CNN in Keir et al. (2026), which may differ from the one evaluated there |
 | `"LSTM"` | A recurrent network: one LSTM and one GRU layer | Follows the recurrent approach of Zignoli et al. (2019); not evaluated on its own |
 
-They are frozen: they are not retrained. The evaluation in Keir et al. covered incremental tests in
+Both are frozen: they are not retrained. The evaluation in Keir et al. covered incremental tests in
 healthy individuals. The outputs are what the network gives, not calibrated probabilities.
 
-## The hosted Oxynet
-
-[app.oxynet.net](https://app.oxynet.net) is a separate service, with its own, separately trained
-models. **Its thresholds differ from this package's, often by tens of seconds.** It reads cart files
-as they are, checks the signals, and is also an
-[API](https://www.oxynet.net/developers) and an MCP server for AI assistants. API keys are free:
-[app.oxynet.net/signup](https://app.oxynet.net/signup). AI agents can start at
+**The Oxynet app has other models.** [app.oxynet.net](https://app.oxynet.net) is a separate service,
+with its own, separately trained models, and its thresholds often differ from these by tens of
+seconds. It reads cart files as they are, checks the signals, and is also an
+[API](https://www.oxynet.net/developers) and an MCP server for AI assistants, with
+[free keys](https://app.oxynet.net/signup). AI agents can start at
 [app.oxynet.net/llms.txt](https://app.oxynet.net/llms.txt).
 
 ## Citing
@@ -106,5 +137,5 @@ whippr read your file, cite it too.
 
 ## License
 
-MIT, Andrea Zignoli. Research software, not a medical device: its results are for information and do
-not replace professional medical advice.
+[MIT](https://github.com/oxynet-cpet/oxynet-r/blob/main/LICENSE.md), Andrea Zignoli. Research software, not a
+medical device: its results are for information and do not replace professional medical advice.
