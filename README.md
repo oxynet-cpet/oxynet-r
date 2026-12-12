@@ -18,8 +18,8 @@
   </p>
 </div>
 
-Give oxynet a test and it places the two thresholds, with the open research models behind the Oxynet
-papers. It runs on your own computer and needs nothing but R. The Python package
+Give oxynet a test and it places the two thresholds, with pyoxynet's open research models, built on
+the methods of the Oxynet papers. It runs on your own computer and needs nothing but R. The Python package
 [pyoxynet](https://github.com/oxynet-cpet/pyoxynet) has the same models and gives the same thresholds.
 
 ## Quick start

@@ -1,6 +1,6 @@
 #' A ramp test
 #'
-#' The anonymised ramp test that comes with the pyoxynet Python package.
+#' An example ramp test from the pyoxynet Python package.
 #'
 #' @format A data frame with a row per second:
 #' \describe{
