@@ -1,5 +1,5 @@
 # The pyoxynet release this package reproduces. Written by data-raw/build.py; never edit it.
-version = "1.1.1"
+version = "1.1.2"
 
 [models]
 "cnn.tflite" = "6e867a4031a8759b42553e195ae84a7497af3874c07f76c6dd53cb4865d58bc8"

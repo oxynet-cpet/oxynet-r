@@ -21,6 +21,6 @@ A data frame with a row per second:
 ramp_test
 }
 \description{
-The anonymised ramp test that comes with the pyoxynet Python package.
+An example ramp test from the pyoxynet Python package.
 }
 \keyword{datasets}

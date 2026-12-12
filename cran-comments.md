@@ -17,5 +17,5 @@ This is a new package.
 
 * 'spiro' and 'whippr' are suggested, and used only where they are installed. The package and its
   tests also pass with neither.
-* R/sysdata.rda holds the weights of the two published models. They are plain arrays of numbers,
+* R/sysdata.rda holds the weights of pyoxynet's two models. They are plain arrays of numbers,
   which the R code in R/models.R multiplies and adds. Nothing is downloaded or compiled.
